@@ -1,0 +1,17 @@
+# Estado local de VMs e imagens: nunca versionar
+.vagrant/
+*.box
+*.vdi
+*.vmdk
+*.iso
+
+# Segredos e ambiente local
+.env
+*.key
+*.pem
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

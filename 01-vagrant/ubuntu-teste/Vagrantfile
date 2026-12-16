@@ -1,0 +1,23 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+# VM Ubuntu descartavel para testes rapidos.
+# Uso: vagrant up / vagrant ssh / vagrant halt / vagrant destroy
+
+Vagrant.configure("2") do |config|
+  # Box = imagem base. Baixada uma vez e cacheada em ~/.vagrant.d/boxes
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.hostname = "ubuntu-teste"
+
+  # Rede privada (host-only): IP fixo para acessar a VM do Windows
+  config.vm.network "private_network", ip: "192.168.56.10"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "ubuntu-teste"
+    vb.memory = 2048
+    vb.cpus = 2
+  end
+
+  # Roda na primeira subida (ou com: vagrant provision)
+  config.vm.provision "shell", path: "provision.sh"
+end

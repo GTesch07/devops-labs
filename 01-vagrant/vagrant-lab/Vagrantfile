@@ -1,0 +1,29 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+# Lab do curso DevOps - Mao na massa (secao Vagrant), versao atualizada:
+# curso usa centos/7 (EOL desde 30/06/2024); aqui, Rocky Linux 9,
+# mesma familia RHEL, mesmos comandos httpd/dnf/systemd.
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/rockylinux-9"
+  config.vm.hostname = "vagrant-lab"
+
+  # Apache na porta 80 da VM -> localhost:8080 no Windows
+  config.vm.network "forwarded_port", guest: 80, host: 8080, host_ip: "127.0.0.1"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "vagrant-lab"
+    vb.memory = 2048
+    vb.cpus = 2
+  end
+
+  # A box ja traz Guest Additions; atualizar via plugin pode falhar
+  # por falta de kernel-devel exato (visto em 15/12/2026)
+  if Vagrant.has_plugin?("vagrant-vbguest")
+    config.vbguest.auto_update = false
+  end
+
+  # Provisionamento em arquivo externo, como na aula
+  config.vm.provision "shell", path: "provision.sh"
+end
